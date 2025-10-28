@@ -1,0 +1,123 @@
+/* Global legacy styles extracted from the original project
+   - Single font import (moved here so components don't repeat it)
+   - Shared layout rules: reset, body, navbar, logo, navigation, buttons, toast, circles, wave, animations
+*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f6f3f3;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* NAVBAR / COMMON */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#logo, .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fa-ticket {
+  color: purple;
+  font-size: 1.8rem;
+}
+
+#logo h2, .logo h2 {
+  font-size: 1.5rem;
+  color: black;
+}
+
+#navigation {
+  display: flex;
+  gap: 20px;
+}
+
+#navigation li {
+  list-style: none;
+}
+
+#navigation a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+#navigation .active {
+  background: purple;
+  color: white;
+}
+
+/* Generic button styles used across pages */
+button, .btn, .create-ticket {
+  cursor: pointer;
+}
+
+/* Toast shared styles */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.toast.error { background: #f44336 }
+.toast.hidden { display: none }
+
+/* Floating circles and wave shapes shared */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(107, 4, 107, 0.1);
+  z-index: -2;
+}
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  animation: waveMove 5s ease-in-out infinite alternate;
+}
+
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-40px); } 100% { transform: translateY(0px); } }
+@keyframes float2 { 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-90px)} }
+@keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-10px); } }
+
+/* Responsive helpers (common) */
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; padding: 15px 30px; }
+}
+
+@media (max-width: 480px) {
+  .circle1, .circle2 { display: none; }
+}
